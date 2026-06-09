@@ -1,0 +1,16 @@
+{
+  "name": "@animated-robot/worker",
+  "version": "1.0.0",
+  "description": "Background worker service",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test src/*.test.js",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "@animated-robot/shared": "*"
+  },
+  "license": "MIT"
+}

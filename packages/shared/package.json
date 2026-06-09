@@ -1,0 +1,12 @@
+{
+  "name": "@animated-robot/shared",
+  "version": "1.0.0",
+  "description": "Shared utilities for animated-robot apps",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test src/*.test.js",
+    "lint": "eslint src/"
+  },
+  "keywords": [],
+  "license": "MIT"
+}

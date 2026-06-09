@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: animated-robot
+  namespace: argocd
+spec:
+  generators:
+    # Automatically discover apps by scanning the charts/ directory.
+    # A new chart directory == a new ArgoCD Application.
+    - git:
+        repoURL: https://github.com/obi-jan-kenobi/animated-robot.git
+        revision: HEAD
+        directories:
+          - path: charts/*
+
+  template:
+    metadata:
+      name: "{{path.basename}}"
+      namespace: argocd
+      finalizers:
+        - resources-finalizer.argocd.argoproj.io
+    spec:
+      project: animated-robot
+
+      source:
+        repoURL: https://github.com/obi-jan-kenobi/animated-robot.git
+        targetRevision: HEAD
+        path: "{{path}}"
+        helm:
+          valueFiles:
+            - values.yaml
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: animated-robot
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true

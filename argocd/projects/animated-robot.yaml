@@ -1,0 +1,48 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: animated-robot
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: animated-robot monorepo project
+
+  # Allow sourcing from this repository only
+  sourceRepos:
+    - https://github.com/obi-jan-kenobi/animated-robot.git
+
+  # Allow deploying to the animated-robot namespace on the in-cluster server
+  destinations:
+    - namespace: animated-robot
+      server: https://kubernetes.default.svc
+
+  # Cluster-scoped resources the project may manage
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+
+  # Namespace-scoped resources the project may manage
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ServiceAccount
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Secret
+    - group: networking.k8s.io
+      kind: Ingress
+
+  roles:
+    - name: developer
+      description: Read-only access to animated-robot applications
+      policies:
+        - p, proj:animated-robot:developer, applications, get, animated-robot/*, allow
+      groups:
+        - animated-robot:developers
