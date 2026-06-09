@@ -1,0 +1,51 @@
+# Default values for the worker chart.
+# Override per environment via -f values-<env>.yaml
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/obi-jan-kenobi/animated-robot/worker
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+
+env: {}
+  # POLL_INTERVAL_MS: "5000"
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
